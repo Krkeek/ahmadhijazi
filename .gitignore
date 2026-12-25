@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.angular/
+.wrangler/
+out-tsc/
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+coverage/

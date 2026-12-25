@@ -1,0 +1,119 @@
+import { SiteContent } from '@core/models/site-content';
+
+export const DE_CONTENT: SiteContent = {
+  profile: {
+    name: 'Ahmad Hijazi',
+    role: 'Full Stack Engineer',
+    location: 'Chemnitz',
+    summary: 'Ich entwickle Webanwendungen mit Angular und ASP.NET Core.',
+    links: [
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadhijazii/' },
+      { label: 'GitHub', url: 'https://github.com/Krkeek' },
+    ],
+  },
+  about: {
+    title: 'Über mich',
+    paragraphs: [
+      'Ich bin Full Stack Engineer bei domeba in Chemnitz. In einem agilen Team arbeite ich an iManSys, einer Lösung für Compliance-Management.',
+      'An der TU Chemnitz habe ich Automotive Software Engineering studiert und den Diagramm-Editor WAMflow entwickelt. Der Artikel dazu ist im Januar 2026 bei IEEE erschienen.',
+      'Neben Angular und ASP.NET Core habe ich mehrere Jahre Erfahrung mit React, Next.js, Node.js und MongoDB.',
+    ],
+  },
+  experience: {
+    title: 'Erfahrung',
+    jobs: [
+      {
+        title: 'Full Stack Engineer',
+        company: 'domeba',
+        location: 'Chemnitz',
+        period: 'Jan. 2026 – heute',
+        description:
+          'Arbeit an iManSys, einer Lösung für Compliance-Management, in einem agilen Team: Ich entwickle neue Funktionen, behebe Fehler und führe Code-Reviews durch.',
+        technologies: [
+          'C#',
+          'ASP.NET Core',
+          'Entity Framework Core',
+          'Angular',
+          'TypeScript',
+          'SQL Server',
+          'Azure DevOps',
+        ],
+      },
+      {
+        title: 'Full Stack Developer (Werkstudent)',
+        company: 'domeba',
+        location: 'Chemnitz',
+        period: 'Nov. 2024 – Dez. 2025',
+        description: 'Werkstudententätigkeit neben dem Masterstudium.',
+        technologies: [],
+      },
+      {
+        title: 'Full Stack Engineer (Praktikum)',
+        company: 'Technische Universität Chemnitz',
+        location: 'Chemnitz',
+        period: 'März 2024 – Nov. 2024',
+        description:
+          'Konzeption, Gestaltung und Entwicklung von WAMflow, einem webbasierten Editor für WAM-Diagramme, mit denen sich die Architektur von Websystemen entwerfen und vermitteln lässt.',
+        technologies: ['React', 'Next.js', 'JointJS', 'MongoDB'],
+      },
+      {
+        title: 'Full Stack Engineer (Werkstudent)',
+        company: 'AI-SSISTANT',
+        location: 'Bayern (remote)',
+        period: 'Sept. 2023 – Feb. 2024',
+        description:
+          'Mitarbeit an der Website von AI-SSISTANT: Oberflächen mit React umgesetzt, an ein LoopBack-4-Backend angebunden und in Code-Reviews mitgewirkt.',
+        technologies: ['React', 'JavaScript', 'LoopBack 4', 'MongoDB', 'GSAP', 'Figma', 'Docker'],
+      },
+    ],
+  },
+  education: {
+    title: 'Ausbildung',
+    degrees: [
+      {
+        title: 'Master of Science, Automotive Software Engineering',
+        school: 'Technische Universität Chemnitz',
+        period: 'Okt. 2021 – Dez. 2025',
+        description:
+          'Schwerpunkte: Entwicklung von Hardware- und Softwaresystemen, Multicore-Programmierung, Optimierung im Compilerbau, Bildverarbeitung und Mobilfunknetze.',
+      },
+      {
+        title: 'Bachelor of Science, Computer and Communication Engineering',
+        school: 'Lebanese International University',
+        period: 'Okt. 2018 – Juni 2021',
+        description:
+          'Schwerpunkte: Web- und Android-Entwicklung, objektorientierte Programmierung mit Java, Rechnernetze, Rechnerarchitektur und Mikrocontroller.',
+      },
+    ],
+  },
+  spokenLanguages: {
+    title: 'Sprachen',
+    items: [
+      { name: 'Arabisch', level: 'Muttersprache' },
+      { name: 'Englisch', level: 'Verhandlungssicher' },
+      { name: 'Deutsch', level: 'B1' },
+    ],
+  },
+  projects: {
+    title: 'Projekte',
+    items: [
+      {
+        name: 'WAMflow',
+        description:
+          'Webbasierter Editor, mit dem sich die Architektur von Websystemen als WAM-Diagramm zeichnen lässt.',
+        technologies: ['React', 'Next.js', 'JointJS', 'MongoDB'],
+        links: [
+          { label: 'Editor öffnen', url: 'https://wamflow.netlify.app/editor' },
+          { label: 'Artikel bei IEEE', url: 'https://ieeexplore.ieee.org/document/11315202' },
+        ],
+      },
+      {
+        name: 'Auto-Damm',
+        description:
+          'Website für einen Autoteilehandel mit zertifizierter Altautoverwertung in Frankenberg/Sachsen, ein Familienbetrieb in dritter Generation.',
+        technologies: ['Angular', 'Cloudflare'],
+        links: [{ label: 'Website öffnen', url: 'https://www.auto-damm.de/' }],
+      },
+    ],
+  },
+};

@@ -1,0 +1,118 @@
+import { SiteContent } from '@core/models/site-content';
+
+export const EN_CONTENT: SiteContent = {
+  profile: {
+    name: 'Ahmad Hijazi',
+    role: 'Full Stack Engineer',
+    location: 'Chemnitz, Germany',
+    summary: 'I build web applications with Angular and ASP.NET Core.',
+    links: [
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadhijazii/' },
+      { label: 'GitHub', url: 'https://github.com/Krkeek' },
+    ],
+  },
+  about: {
+    title: 'About me',
+    paragraphs: [
+      'I am a Full Stack Engineer at domeba in Chemnitz. I work in an agile team on iManSys, a compliance management solution.',
+      'I studied Automotive Software Engineering at Chemnitz University of Technology, where I developed the diagram editor WAMflow. The paper about it was published by IEEE in January 2026.',
+      'Besides Angular and ASP.NET Core, I have several years of experience with React, Next.js, Node.js and MongoDB.',
+    ],
+  },
+  experience: {
+    title: 'Experience',
+    jobs: [
+      {
+        title: 'Full Stack Engineer',
+        company: 'domeba',
+        location: 'Chemnitz',
+        period: 'Jan 2026 – present',
+        description:
+          'Working on iManSys, a compliance management solution, in an agile team: I develop new features, fix bugs and review code.',
+        technologies: [
+          'C#',
+          'ASP.NET Core',
+          'Entity Framework Core',
+          'Angular',
+          'TypeScript',
+          'SQL Server',
+          'Azure DevOps',
+        ],
+      },
+      {
+        title: 'Full Stack Developer (working student)',
+        company: 'domeba',
+        location: 'Chemnitz',
+        period: 'Nov 2024 – Dec 2025',
+        description: "Working student position alongside my master's degree.",
+        technologies: [],
+      },
+      {
+        title: 'Full Stack Engineer (internship)',
+        company: 'Chemnitz University of Technology',
+        location: 'Chemnitz',
+        period: 'Mar 2024 – Nov 2024',
+        description:
+          'Conceived, designed and developed WAMflow, a web-based editor for WAM diagrams, which are used to design and communicate the architecture of web systems.',
+        technologies: ['React', 'Next.js', 'JointJS', 'MongoDB'],
+      },
+      {
+        title: 'Full Stack Engineer (working student)',
+        company: 'AI-SSISTANT',
+        location: 'Bavaria (remote)',
+        period: 'Sep 2023 – Feb 2024',
+        description:
+          'Contributed to the AI-SSISTANT website: built interfaces with React, connected them to a LoopBack 4 backend and took part in code reviews.',
+        technologies: ['React', 'JavaScript', 'LoopBack 4', 'MongoDB', 'GSAP', 'Figma', 'Docker'],
+      },
+    ],
+  },
+  education: {
+    title: 'Education',
+    degrees: [
+      {
+        title: 'Master of Science, Automotive Software Engineering',
+        school: 'Chemnitz University of Technology',
+        period: 'Oct 2021 – Dec 2025',
+        description:
+          'Focus: development of hardware and software systems, multi-core programming, optimization in compiler construction, image processing and mobile networks.',
+      },
+      {
+        title: 'Bachelor of Science, Computer and Communication Engineering',
+        school: 'Lebanese International University',
+        period: 'Oct 2018 – Jun 2021',
+        description:
+          'Focus: web and Android development, object-oriented programming with Java, computer networks, computer architecture and microcontrollers.',
+      },
+    ],
+  },
+  spokenLanguages: {
+    title: 'Languages',
+    items: [
+      { name: 'Arabic', level: 'Native' },
+      { name: 'English', level: 'C1' },
+      { name: 'German', level: 'B1' },
+    ],
+  },
+  projects: {
+    title: 'Projects',
+    items: [
+      {
+        name: 'WAMflow',
+        description: 'Web-based editor for drawing the architecture of web systems as WAM diagrams.',
+        technologies: ['React', 'Next.js', 'JointJS', 'MongoDB'],
+        links: [
+          { label: 'Open the editor', url: 'https://wamflow.netlify.app/editor' },
+          { label: 'Paper at IEEE', url: 'https://ieeexplore.ieee.org/document/11315202' },
+        ],
+      },
+      {
+        name: 'Auto-Damm',
+        description:
+          'Website for a car parts dealer and certified vehicle dismantler in Frankenberg, Saxony, a third-generation family business.',
+        technologies: ['Angular', 'Cloudflare'],
+        links: [{ label: 'Open the website', url: 'https://www.auto-damm.de/' }],
+      },
+    ],
+  },
+};

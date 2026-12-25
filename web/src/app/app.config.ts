@@ -2,6 +2,9 @@ import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core
 import { provideClientHydration, withNoIncrementalHydration } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 
+import { ContentRepository } from '@core/content/content-repository';
+import { FileContentRepository } from '@core/content/file-content-repository';
+
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -10,5 +13,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     // Incremental hydration adds an inline script, which a strict Content-Security-Policy blocks.
     provideClientHydration(withNoIncrementalHydration()),
+    { provide: ContentRepository, useClass: FileContentRepository },
   ],
 };

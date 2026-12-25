@@ -50,5 +50,8 @@ Angular 22 with standalone components, signals and zoneless change detection. Al
 
 ## Git
 
+- Never push without Ahmad's explicit confirmation, each time. This also covers opening or merging pull requests and
+  deploying. An earlier yes does not cover the next push.
+- Always work locally in this checkout. No worktrees, cloud sessions or edits made directly on GitHub.
 - Never push to `main`. Work on a branch, open a pull request, and merge only with green checks.
 - Pull request titles use Conventional Commits, e.g. `feat: add experience section`.

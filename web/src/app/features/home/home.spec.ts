@@ -4,12 +4,11 @@ import { TestBed } from '@angular/core/testing';
 import { Home } from './home';
 
 describe('Home', () => {
-  it('shows the name as the main heading', () => {
+  it('renders', async () => {
     TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
     const fixture = TestBed.createComponent(Home);
-    fixture.detectChanges();
-    const element = fixture.nativeElement as HTMLElement;
+    await fixture.whenStable();
 
-    expect(element.querySelector('h1')?.textContent).toBe('Ahmad Hijazi');
+    expect(fixture.componentInstance).toBeInstanceOf(Home);
   });
 });

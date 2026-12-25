@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    # One combined pull request a month.
+    schedule: { interval: monthly }
+    commit-message: { prefix: chore, include: scope }
+    # Major versions need a migration (e.g. `ng update`), so they are done by hand.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    groups:
+      npm:
+        applies-to: version-updates
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: ci }
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns: ['*']

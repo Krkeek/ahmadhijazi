@@ -1,0 +1,14 @@
+import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+import { provideClientHydration, withNoIncrementalHydration } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZonelessChangeDetection(),
+    provideRouter(routes),
+    // Incremental hydration adds an inline script, which a strict Content-Security-Policy blocks.
+    provideClientHydration(withNoIncrementalHydration()),
+  ],
+};

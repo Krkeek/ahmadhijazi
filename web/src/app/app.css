@@ -1,0 +1,35 @@
+:host {
+  display: grid;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 var(--space-m);
+}
+
+header {
+  padding-top: var(--space-xl);
+}
+
+main {
+  /* Lets the column get narrower than its longest word, so that the word wraps. */
+  min-width: 0;
+  padding: var(--space-l) 0;
+}
+
+@media (min-width: 56.25rem) {
+  :host {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    column-gap: var(--space-xl);
+    align-items: start;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    /* A little less than the right column, so that the large name lines up with the smaller heading next to it. */
+    padding: calc(var(--space-2xl) - var(--space-xs)) 0;
+  }
+
+  main {
+    padding-top: var(--space-2xl);
+  }
+}

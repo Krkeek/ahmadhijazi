@@ -11,7 +11,7 @@ describe('App', () => {
   it.each([
     ['/', 'de'],
     ['/en', 'en'],
-  ])('shows the home page at %s and marks the document as "%s"', async (url, language) => {
+  ])('shows the name and the home page at %s and marks the document as "%s"', async (url, language) => {
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection(), provideRouter(routes), provideDocumentLanguage()],
     });
@@ -21,7 +21,8 @@ describe('App', () => {
     await fixture.whenStable();
 
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('app-home h1')?.textContent).toBe('Ahmad Hijazi');
+    expect(element.querySelector('header h1')?.textContent).toBe('Ahmad Hijazi');
+    expect(element.querySelector('main app-home')).not.toBeNull();
     expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe(language);
   });
 });

@@ -22,7 +22,7 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles/tokens.css", "src/styles/base.css"]
+            "styles": ["@fontsource-variable/instrument-sans/wght.css", "src/styles/tokens.css", "src/styles/base.css"]
           },
           "configurations": {
             "production": {

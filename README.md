@@ -19,3 +19,10 @@ npm run ci       # every check that GitHub runs
 ```
 
 The architecture and the code rules are in [CLAUDE.md](CLAUDE.md).
+
+## Deployment
+
+Cloudflare builds and deploys every merge to `main` to https://ahmadhijazi.de, and gives every pull request its own
+preview address. The settings are in `web/wrangler.jsonc`, the security headers in `web/public/_headers`.
+
+`main` is protected: changes go in through a pull request, with green checks, as one squashed commit.

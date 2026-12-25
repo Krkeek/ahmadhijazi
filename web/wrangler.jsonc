@@ -1,0 +1,23 @@
+// Cloudflare deployment: the built site as static files, without any server code.
+{
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "ahmadhijazi",
+  "compatibility_date": "2026-12-01",
+  // ahmadhijazi.de is the main address; a Redirect Rule in the dashboard sends www to it.
+  "routes": [
+    { "pattern": "ahmadhijazi.de", "custom_domain": true },
+    { "pattern": "www.ahmadhijazi.de", "custom_domain": true },
+  ],
+  // Off, so the site is not reachable twice. Previews still need workers.dev; Cloudflare marks those as noindex.
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {},
+  // Wrangler runs this before every deploy, so the dashboard needs no build command.
+  "build": { "command": "npm test && npm run build" },
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "dist/web/browser",
+    // Unknown addresses answer with status 404 instead of a copy of the home page.
+    "not_found_handling": "404-page",
+  },
+}

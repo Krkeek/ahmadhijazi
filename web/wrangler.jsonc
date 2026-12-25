@@ -17,6 +17,8 @@
   "observability": { "enabled": false },
   "assets": {
     "directory": "dist/web/browser",
+    // Serves /en itself; the default would redirect it to /en/.
+    "html_handling": "drop-trailing-slash",
     // Unknown addresses answer with status 404 instead of a copy of the home page.
     "not_found_handling": "404-page",
   },

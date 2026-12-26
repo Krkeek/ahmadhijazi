@@ -1,0 +1,7 @@
+@for (text of texts(); track text.language) {
+  <section [attr.lang]="text.language">
+    <h2>{{ text.title }}</h2>
+    <p>{{ text.text }}</p>
+    <a [routerLink]="homePaths[text.language]">{{ text.home }}</a>
+  </section>
+}

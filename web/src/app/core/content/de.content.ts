@@ -154,6 +154,10 @@ export const DE_CONTENT: SiteContent = {
       },
     ],
   },
+  notFound: {
+    title: 'Seite nicht gefunden',
+    text: 'Unter dieser Adresse gibt es keine Seite.',
+  },
   legalNotice: DE_LEGAL_NOTICE,
   privacy: DE_PRIVACY,
 };

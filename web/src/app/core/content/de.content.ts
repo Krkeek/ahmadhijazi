@@ -13,6 +13,8 @@ export const DE_CONTENT: SiteContent = {
     links: [
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadhijazii/', logo: '/logos/linkedin.png' },
       { label: 'GitHub', url: 'https://github.com/Krkeek', logo: '/logos/github.svg' },
+      { label: 'Instagram', url: 'https://www.instagram.com/ahmad_hijazii_/', logo: '/logos/instagram.svg' },
+      { label: 'E-Mail', url: 'mailto:ahmadhijazi_me@hotmail.com', logo: '/logos/email.svg' },
     ],
   },
   about: {

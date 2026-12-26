@@ -2,7 +2,12 @@
   <ul>
     @for (section of sections; track section) {
       <li>
-        <a [routerLink]="homePath()" [fragment]="section">{{ content()[section].title }}</a>
+        <a
+          [routerLink]="homePath()"
+          [fragment]="section"
+          [attr.aria-current]="section === currentSection() ? 'true' : null"
+          >{{ content()[section].title }}</a
+        >
       </li>
     }
   </ul>

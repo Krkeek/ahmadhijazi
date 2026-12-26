@@ -1,6 +1,6 @@
 import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 
 import { DE_CONTENT } from '@core/content/de.content';
 import { EN_CONTENT } from '@core/content/en.content';
@@ -33,5 +33,27 @@ describe('SectionNav', () => {
       [content.projects.title, `${home}#projects`],
     ]);
     expect(element.querySelector('nav')?.getAttribute('aria-label')).toBe(content.navigation.label);
+  });
+
+  it('marks the section in the address as current, and the first one without it', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection(), provideRouter([{ path: '', children: [] }])],
+    });
+    const fixture = TestBed.createComponent(SectionNav);
+    fixture.componentRef.setInput('content', DE_CONTENT);
+    const currentLinks = () =>
+      [...(fixture.nativeElement as HTMLElement).querySelectorAll('[aria-current="true"]')].map(
+        (link) => link.textContent,
+      );
+
+    for (const [url, title] of [
+      ['/', DE_CONTENT.about.title],
+      ['/#education', DE_CONTENT.education.title],
+      ['/#unknown', DE_CONTENT.about.title],
+    ] as const) {
+      await TestBed.inject(Router).navigateByUrl(url);
+      await fixture.whenStable();
+      expect(currentLinks()).toEqual([title]);
+    }
   });
 });

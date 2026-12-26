@@ -1,9 +1,10 @@
 import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
 import { provideClientHydration, withNoIncrementalHydration } from '@angular/platform-browser';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import { RouteReuseStrategy, provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 
 import { ContentRepository } from '@core/content/content-repository';
 import { FileContentRepository } from '@core/content/file-content-repository';
+import { KeepPageOnLanguageChange } from '@core/language/keep-page-on-language-change';
 import { provideDocumentLanguage } from '@core/language/provide-document-language';
 
 import { routes } from './app.routes';
@@ -16,8 +17,8 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
     ),
+    { provide: RouteReuseStrategy, useClass: KeepPageOnLanguageChange },
     provideDocumentLanguage(),
-    // Incremental hydration adds an inline script, which a strict Content-Security-Policy blocks.
     provideClientHydration(withNoIncrementalHydration()),
     { provide: ContentRepository, useClass: FileContentRepository },
   ],

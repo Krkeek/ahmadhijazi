@@ -1,0 +1,19 @@
+<ul>
+  @for (link of links(); track link.url) {
+    <li>
+      <a
+        [href]="link.url"
+        [attr.target]="link.url.startsWith('mailto:') ? null : '_blank'"
+        rel="noopener"
+        [title]="link.label"
+        ><img [src]="link.logo" [alt]="link.label"
+      /></a>
+    </li>
+  }
+</ul>
+<svg width="0" height="0" aria-hidden="true">
+  <filter id="accent-tint" color-interpolation-filters="sRGB">
+    <feFlood />
+    <feComposite operator="in" in2="SourceGraphic" />
+  </filter>
+</svg>

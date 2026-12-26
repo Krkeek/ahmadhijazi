@@ -1,0 +1,22 @@
+@keyframes glitch {
+  0%,
+  58% {
+    filter: url('#glitch-tear');
+  }
+
+  12%,
+  46% {
+    filter: url('#glitch-tear-more');
+  }
+
+  22%,
+  70% {
+    filter: url('#glitch-split');
+  }
+
+  32%,
+  82%,
+  100% {
+    filter: none;
+  }
+}

@@ -1,17 +1,21 @@
 import { Degree } from './degree';
 import { Job } from './job';
-import { Link } from './link';
+import { ProfileLink } from './profile-link';
 import { Project } from './project';
 import { SpokenLanguage } from './spoken-language';
 
 /** Every text of the site in one language. No field is optional, so a missing translation fails the build. */
 export interface SiteContent {
+  readonly navigation: {
+    readonly label: string;
+    readonly otherLanguage: string;
+  };
   readonly profile: {
     readonly name: string;
     readonly role: string;
     readonly location: string;
     readonly summary: string;
-    readonly links: readonly Link[];
+    readonly links: readonly ProfileLink[];
   };
   readonly about: {
     readonly title: string;

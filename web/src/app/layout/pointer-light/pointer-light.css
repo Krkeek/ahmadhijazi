@@ -1,0 +1,37 @@
+:host {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :host {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    display: block;
+    background:
+      url('/grain.png'),
+      radial-gradient(
+        circle 40rem at var(--x) var(--y),
+        color-mix(in srgb, var(--color-heading) 38%, var(--color-unlit)),
+        color-mix(in srgb, var(--color-heading) 34%, var(--color-unlit)) 15%,
+        color-mix(in srgb, var(--color-heading) 25%, var(--color-unlit)) 30%,
+        color-mix(in srgb, var(--color-heading) 15%, var(--color-unlit)) 45%,
+        color-mix(in srgb, var(--color-heading) 7%, var(--color-unlit)) 60%,
+        color-mix(in srgb, var(--color-heading) 2%, var(--color-unlit)) 80%,
+        var(--color-unlit)
+      );
+    mix-blend-mode: color-dodge;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :host(.lit) {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :host {
+    transition: opacity 300ms;
+  }
+}

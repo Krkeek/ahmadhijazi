@@ -1,14 +1,20 @@
 import { SiteContent } from '@core/models/site-content';
 
 export const EN_CONTENT: SiteContent = {
+  navigation: {
+    label: 'Sections',
+    otherLanguage: 'Deutsch',
+  },
   profile: {
     name: 'Ahmad Hijazi',
     role: 'Full Stack Engineer',
     location: 'Chemnitz, Germany',
     summary: 'I build web applications with Angular and ASP.NET Core.',
     links: [
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadhijazii/' },
-      { label: 'GitHub', url: 'https://github.com/Krkeek' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadhijazii/', logo: '/logos/linkedin.png' },
+      { label: 'GitHub', url: 'https://github.com/Krkeek', logo: '/logos/github.svg' },
+      { label: 'Instagram', url: 'https://www.instagram.com/ahmad_hijazii_/', logo: '/logos/instagram.svg' },
+      { label: 'Email', url: 'mailto:ahmadhijazi_me@hotmail.com', logo: '/logos/email.svg' },
     ],
   },
   about: {

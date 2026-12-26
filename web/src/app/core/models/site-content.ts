@@ -1,12 +1,14 @@
 import { Degree } from './degree';
 import { Job } from './job';
 import { LegalText } from './legal-text';
+import { PageName } from './page-name';
 import { ProfileLink } from './profile-link';
 import { Project } from './project';
 import { SpokenLanguage } from './spoken-language';
 
 /** Every text of the site in one language. No field is optional, so a missing translation fails the build. */
 export interface SiteContent {
+  readonly descriptions: Readonly<Record<PageName, string>>;
   readonly navigation: {
     readonly label: string;
     readonly otherLanguage: string;

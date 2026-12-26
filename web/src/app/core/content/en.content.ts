@@ -4,6 +4,12 @@ import { EN_LEGAL_NOTICE } from './en.legal-notice';
 import { EN_PRIVACY } from './en.privacy';
 
 export const EN_CONTENT: SiteContent = {
+  descriptions: {
+    home: 'Ahmad Hijazi is a Full Stack Engineer in Chemnitz, Germany, who builds web applications with Angular and ASP.NET Core. See experience, education and projects.',
+    legalNotice: 'Legal notice for the website of Ahmad Hijazi: who is responsible and how to get in touch.',
+    privacy:
+      'Which data is processed when you visit the website of Ahmad Hijazi, what for, and which rights data subjects have.',
+  },
   navigation: {
     label: 'Sections',
     otherLanguage: 'Deutsch',

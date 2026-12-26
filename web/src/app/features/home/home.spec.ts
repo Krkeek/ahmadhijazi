@@ -22,6 +22,11 @@ describe('Home', () => {
     await fixture.whenStable();
 
     const titles = [...(fixture.nativeElement as HTMLElement).querySelectorAll('h2')].map((title) => title.textContent);
-    expect(titles).toEqual([content.about.title, content.experience.title, content.education.title]);
+    expect(titles).toEqual([
+      content.about.title,
+      content.experience.title,
+      content.education.title,
+      content.projects.title,
+    ]);
   });
 });

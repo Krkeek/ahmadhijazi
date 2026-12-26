@@ -139,17 +139,23 @@ export const EN_CONTENT: SiteContent = {
         name: 'WAMflow',
         description: 'Web-based editor for drawing the architecture of web systems as WAM diagrams.',
         technologies: ['React', 'Next.js', 'JointJS', 'MongoDB'],
-        links: [
-          { label: 'Open the editor', url: 'https://wamflow.netlify.app/editor' },
-          { label: 'Paper at IEEE', url: 'https://ieeexplore.ieee.org/document/11315202' },
-        ],
+        projectLink: { label: 'Open the editor', url: 'https://wamflow.netlify.app/editor' },
+        links: [{ label: 'Paper at IEEE', url: 'https://ieeexplore.ieee.org/document/11315202' }],
       },
       {
         name: 'Auto-Damm',
         description:
           'Website for a car parts dealer and certified vehicle dismantler in Frankenberg, Saxony, a third-generation family business.',
         technologies: ['Angular', 'Cloudflare'],
-        links: [{ label: 'Open the website', url: 'https://www.auto-damm.de/' }],
+        projectLink: { label: 'Open the website', url: 'https://www.auto-damm.de/' },
+        links: [],
+      },
+      {
+        name: 'HabitLine',
+        description: 'iPhone app for logging habits every day and reviewing them as streaks and charts.',
+        technologies: ['Swift', 'SwiftUI', 'SwiftData', 'Swift Charts'],
+        projectLink: null,
+        links: [],
       },
     ],
   },

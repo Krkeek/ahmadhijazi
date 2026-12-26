@@ -21,6 +21,31 @@ article {
   line-height: calc(var(--text-lead) * 1.45);
 }
 
+.title {
+  display: flex;
+  align-items: center;
+}
+
+.title a {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  /* Large enough to tap, without making the title row taller or moving the icon away from the title. */
+  margin: calc(-1 * var(--space-s)) calc(-1 * var(--space-xs));
+}
+
+svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .description {
   margin-top: var(--space-xs);
 }
@@ -30,6 +55,15 @@ app-tag-list {
   margin-top: var(--space-s);
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-m);
+  margin: var(--space-s) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
 @container (min-width: 32rem) {
   article {
     grid-template-columns: var(--size-period) minmax(0, 1fr);
@@ -37,6 +71,10 @@ app-tag-list {
 
   .facts {
     display: block;
+  }
+
+  .details {
+    grid-column: 2;
   }
 }
 

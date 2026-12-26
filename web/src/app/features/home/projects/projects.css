@@ -1,0 +1,9 @@
+section {
+  padding-top: var(--space-section);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

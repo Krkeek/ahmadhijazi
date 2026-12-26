@@ -1,18 +1,41 @@
 <article>
-  <div class="facts">
-    <p>{{ period() }}</p>
-    @if (employmentType(); as type) {
-      <p>{{ type }}</p>
-    }
-  </div>
-  <div>
-    <h3>{{ title() }}</h3>
+  @if (period(); as period) {
+    <div class="facts">
+      <p>{{ period }}</p>
+      @if (employmentType(); as type) {
+        <p>{{ type }}</p>
+      }
+    </div>
+  }
+  <div class="details">
+    <div class="title">
+      <h3>{{ title() }}</h3>
+      @if (titleLink(); as link) {
+        <a [href]="link.url" target="_blank" rel="noopener" [attr.aria-label]="link.label" [title]="link.label">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </a>
+      }
+    </div>
     @if (organization(); as organization) {
       <app-organization [name]="organization" [website]="website()" [logo]="logo()" [location]="location()" />
     }
-    <p class="description">{{ description() }}</p>
+    @if (description(); as description) {
+      <p class="description">{{ description }}</p>
+    }
     @if (technologies().length > 0) {
       <app-tag-list [tags]="technologies()" />
+    }
+    @if (links().length > 0) {
+      <ul class="links">
+        @for (link of links(); track link.url) {
+          <li>
+            <a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
     }
   </div>
 </article>

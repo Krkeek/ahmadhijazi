@@ -1,0 +1,16 @@
+<section id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title">{{ projects().title }}</h2>
+  <ul>
+    @for (project of projects().items; track $index) {
+      <li>
+        <app-entry
+          [title]="project.name"
+          [titleLink]="project.projectLink"
+          [description]="project.description"
+          [technologies]="project.technologies"
+          [links]="project.links"
+        />
+      </li>
+    }
+  </ul>
+</section>

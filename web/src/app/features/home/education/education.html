@@ -1,0 +1,18 @@
+<section id="education" aria-labelledby="education-title">
+  <h2 id="education-title">{{ education().title }}</h2>
+  <ul>
+    @for (degree of education().degrees; track $index) {
+      <li>
+        <app-entry
+          [period]="degree.period"
+          [title]="degree.title"
+          [organization]="degree.school"
+          [website]="degree.website"
+          [logo]="degree.logo"
+          [location]="degree.location"
+          [description]="degree.description"
+        />
+      </li>
+    }
+  </ul>
+</section>

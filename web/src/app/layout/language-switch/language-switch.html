@@ -1,8 +1,14 @@
-<a [routerLink]="path()" [attr.lang]="otherLanguage()" [attr.hreflang]="otherLanguage()">
+<a
+  [routerLink]="path()"
+  [attr.lang]="otherLanguage()"
+  [attr.hreflang]="otherLanguage()"
+  [attr.aria-label]="label()"
+  [title]="label()"
+>
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <circle cx="12" cy="12" r="10" />
     <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
     <path d="M2 12h20" />
   </svg>
-  <span>{{ label() }}</span>
+  <span>{{ otherLanguage() }}</span>
 </a>

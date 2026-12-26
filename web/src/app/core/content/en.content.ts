@@ -35,47 +35,67 @@ export const EN_CONTENT: SiteContent = {
     title: 'Experience',
     jobs: [
       {
-        title: 'Full Stack Engineer',
-        company: 'domeba',
+        company: 'domeba GmbH',
+        website: 'https://www.domeba.com/',
+        logo: '/logos/domeba.svg',
         location: 'Chemnitz',
-        period: 'Jan 2026 – present',
-        description:
-          'Working on iManSys, a compliance management solution, in an agile team: I develop new features, fix bugs and review code.',
-        technologies: [
-          'C#',
-          'ASP.NET Core',
-          'Entity Framework Core',
-          'Angular',
-          'TypeScript',
-          'SQL Server',
-          'Azure DevOps',
+        positions: [
+          {
+            title: 'Full Stack Engineer',
+            period: 'Jan 2026 – present',
+            employmentType: 'Full-time',
+            description:
+              'Working on iManSys, a compliance management solution, in an agile team: I develop new features, fix bugs and review code.',
+            technologies: [
+              'C#',
+              'ASP.NET Core',
+              'Entity Framework Core',
+              'Angular',
+              'TypeScript',
+              'SQL Server',
+              'Azure DevOps',
+            ],
+          },
+          {
+            title: 'Full Stack Developer',
+            period: 'Nov 2024 – Dec 2025',
+            employmentType: 'Working student',
+            description: '',
+            technologies: [],
+          },
         ],
       },
       {
-        title: 'Full Stack Developer (working student)',
-        company: 'domeba',
-        location: 'Chemnitz',
-        period: 'Nov 2024 – Dec 2025',
-        description: "Working student position alongside my master's degree.",
-        technologies: [],
-      },
-      {
-        title: 'Full Stack Engineer (internship)',
         company: 'Chemnitz University of Technology',
+        website: 'https://www.tu-chemnitz.de/',
+        logo: '/logos/tu-chemnitz.svg',
         location: 'Chemnitz',
-        period: 'Mar 2024 – Nov 2024',
-        description:
-          'Conceived, designed and developed WAMflow, a web-based editor for WAM diagrams, which are used to design and communicate the architecture of web systems.',
-        technologies: ['React', 'Next.js', 'JointJS', 'MongoDB'],
+        positions: [
+          {
+            title: 'Full Stack Engineer',
+            period: 'Mar 2024 – Nov 2024',
+            employmentType: 'Working student',
+            description:
+              'Conceived, designed and developed WAMflow, a web-based editor for WAM diagrams, which are used to design and communicate the architecture of web systems.',
+            technologies: ['React', 'Next.js', 'JointJS', 'MongoDB'],
+          },
+        ],
       },
       {
-        title: 'Full Stack Engineer (working student)',
         company: 'AI-SSISTANT',
-        location: 'Bavaria (remote)',
-        period: 'Sep 2023 – Feb 2024',
-        description:
-          'Contributed to the AI-SSISTANT website: built interfaces with React, connected them to a LoopBack 4 backend and took part in code reviews.',
-        technologies: ['React', 'JavaScript', 'LoopBack 4', 'MongoDB', 'GSAP', 'Figma', 'Docker'],
+        website: null,
+        logo: null,
+        location: 'Bavaria',
+        positions: [
+          {
+            title: 'Full Stack Engineer',
+            period: 'Sep 2023 – Feb 2024',
+            employmentType: 'Working student',
+            description:
+              'Contributed to the AI-SSISTANT website: built interfaces with React, connected them to a LoopBack 4 backend and took part in code reviews.',
+            technologies: ['React', 'JavaScript', 'LoopBack 4', 'MongoDB', 'GSAP', 'Figma', 'Docker'],
+          },
+        ],
       },
     ],
   },
@@ -85,6 +105,9 @@ export const EN_CONTENT: SiteContent = {
       {
         title: 'Master of Science, Automotive Software Engineering',
         school: 'Chemnitz University of Technology',
+        website: 'https://www.tu-chemnitz.de/',
+        logo: '/logos/tu-chemnitz.svg',
+        location: 'Chemnitz',
         period: 'Oct 2021 – Dec 2025',
         description:
           'Focus: development of hardware and software systems, multi-core programming, optimization in compiler construction, image processing and mobile networks.',
@@ -92,6 +115,9 @@ export const EN_CONTENT: SiteContent = {
       {
         title: 'Bachelor of Science, Computer and Communication Engineering',
         school: 'Lebanese International University',
+        website: 'https://liu.edu.lb/',
+        logo: '/logos/liu.png',
+        location: 'Lebanon',
         period: 'Oct 2018 – Jun 2021',
         description:
           'Focus: web and Android development, object-oriented programming with Java, computer networks, computer architecture and microcontrollers.',

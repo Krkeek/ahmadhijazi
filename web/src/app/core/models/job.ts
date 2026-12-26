@@ -1,8 +1,9 @@
+import { Position } from './position';
+
 export interface Job {
-  readonly title: string;
   readonly company: string;
+  readonly website: string | null;
+  readonly logo: string | null;
   readonly location: string;
-  readonly period: string;
-  readonly description: string;
-  readonly technologies: readonly string[];
+  readonly positions: readonly Position[];
 }

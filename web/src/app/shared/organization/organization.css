@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  gap: var(--space-xs);
+  color: var(--color-muted);
+}
+
+.logo {
+  flex: none;
+  width: var(--size-logo);
+  height: 1lh;
+  background: currentColor;
+  mask: var(--logo) center / contain no-repeat;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+.location {
+  flex: none;
+  margin-left: auto;
+  font-size: var(--text-small);
+  line-height: calc(var(--text-body) * 1.65);
+}

@@ -1,0 +1,18 @@
+<article>
+  <div class="facts">
+    <p>{{ period() }}</p>
+    @if (employmentType(); as type) {
+      <p>{{ type }}</p>
+    }
+  </div>
+  <div>
+    <h3>{{ title() }}</h3>
+    @if (organization(); as organization) {
+      <app-organization [name]="organization" [website]="website()" [logo]="logo()" [location]="location()" />
+    }
+    <p class="description">{{ description() }}</p>
+    @if (technologies().length > 0) {
+      <app-tag-list [tags]="technologies()" />
+    }
+  </div>
+</article>

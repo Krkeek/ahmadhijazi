@@ -1,10 +1,15 @@
 :root {
-  --color-background: #0d2226;
-  --color-surface: #183a3f;
-  --color-text: #879998;
-  --color-muted: #738b8a;
-  --color-heading: #a8b4b3;
-  --color-accent: #ff8a4c;
+  --palette-night: #0a1128;
+  --palette-ocean: #034078;
+  --palette-teal: #1282a2;
+  --palette-white: #fefcfb;
+
+  --color-background: var(--palette-night);
+  --color-surface: var(--palette-ocean);
+  --color-text: color-mix(in srgb, var(--palette-white) 60%, var(--palette-night));
+  --color-muted: color-mix(in srgb, var(--palette-white) 50%, var(--palette-night));
+  --color-heading: color-mix(in srgb, var(--palette-white) 75%, var(--palette-night));
+  --color-accent: color-mix(in srgb, var(--palette-teal) 58%, var(--palette-white));
   --color-unlit: #000;
 
   --font-family: 'Instrument Sans Variable', Arial, sans-serif;
@@ -19,6 +24,7 @@
   --size-icon: 1.25rem;
   --size-logo: 1.25rem;
   --size-touch: 2.75rem;
+  --size-period: 10rem;
 
   --space-xs: 0.5rem;
   --space-s: 1rem;
@@ -26,6 +32,15 @@
   --space-l: 3rem;
   --space-xl: 4.5rem;
   --space-2xl: 6rem;
+  --space-section: var(--space-l);
+
+  --opacity-faded: 0.6;
 
   --duration-glitch: 400ms;
+}
+
+@media (min-width: 56.25rem) {
+  :root {
+    --space-section: var(--space-2xl);
+  }
 }

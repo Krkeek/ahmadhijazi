@@ -8,6 +8,7 @@ a {
   border-radius: var(--space-xs);
   font-size: var(--text-small);
   text-decoration: none;
+  text-transform: uppercase;
 }
 
 a:hover {

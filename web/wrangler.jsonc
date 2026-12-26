@@ -3,7 +3,7 @@
   // Must match the Worker's name in the Cloudflare dashboard.
   "name": "ahmadhijazi",
   "compatibility_date": "2026-12-01",
-  // ahmadhijazi.de is the main address; a Redirect Rule in the dashboard sends www to it.
+  // www.ahmadhijazi.de is the main address; a Redirect Rule in the dashboard sends ahmadhijazi.de to it.
   "routes": [
     { "pattern": "ahmadhijazi.de", "custom_domain": true },
     { "pattern": "www.ahmadhijazi.de", "custom_domain": true },

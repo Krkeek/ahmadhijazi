@@ -25,9 +25,10 @@ export const DE_CONTENT: SiteContent = {
   about: {
     title: 'Über mich',
     paragraphs: [
-      'Ich bin Full Stack Engineer bei domeba in Chemnitz. In einem agilen Team arbeite ich an iManSys, einer Lösung für Compliance-Management.',
-      'An der TU Chemnitz habe ich Automotive Software Engineering studiert und den Diagramm-Editor WAMflow entwickelt. Der Artikel dazu ist im Januar 2026 bei IEEE erschienen.',
-      'Neben Angular und ASP.NET Core habe ich mehrere Jahre Erfahrung mit React, Next.js, Node.js und MongoDB.',
+      'Ich bin Full Stack Engineer bei domeba in Chemnitz und habe mehrere Jahre Berufserfahrung. In einem agilen Team arbeite ich an iManSys, einer Lösung für Compliance-Management, mit Angular, Angular Material, ASP.NET Core (C#, Clean Architecture), SQL Server und Azure DevOps.',
+      'Nach meinem Bachelor in Computer and Communication Engineering an der Lebanese International University habe ich an der TU Chemnitz den Master in Automotive Software Engineering gemacht und dort den Diagramm-Editor WAMflow entwickelt. Der Artikel dazu ist im Januar 2026 bei IEEE erschienen.',
+      'Darüber hinaus habe ich jahrelange Erfahrung mit dem MERN-Stack (MongoDB, Express.js, React und Node.js) sowie mit Next.js, GSAP, jQuery, Figma, PHP und Bootstrap.',
+      'Inzwischen programmiere ich auch mit KI-Agenten und nutze dafür OpenCode.',
     ],
   },
   experience: {

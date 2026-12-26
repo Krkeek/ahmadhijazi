@@ -1,9 +1,10 @@
 import { DOCUMENT, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
+import { RouteReuseStrategy, Router, provideRouter, withComponentInputBinding } from '@angular/router';
 
 import { ContentRepository } from '@core/content/content-repository';
 import { FileContentRepository } from '@core/content/file-content-repository';
+import { KeepPageOnLanguageChange } from '@core/language/keep-page-on-language-change';
 import { provideDocumentLanguage } from '@core/language/provide-document-language';
 
 import { App } from './app';
@@ -83,6 +84,58 @@ describe('App', () => {
     expect(TestBed.inject(Router).url).toBe('/en');
     expect(link?.getAttribute('aria-label')).toBe('Deutsch');
     expect(document.activeElement).toBe(link);
+  });
+
+  it.each([
+    ['/#experience', '/en#experience', 'app-home'],
+    ['/en/privacy', '/datenschutz', 'app-legal-page'],
+  ])('keeps the page and the section at %s when the language changes', async (url, otherUrl, page) => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter(routes, withComponentInputBinding()),
+        { provide: RouteReuseStrategy, useClass: KeepPageOnLanguageChange },
+        { provide: ContentRepository, useClass: FileContentRepository },
+      ],
+    });
+    const fixture = TestBed.createComponent(App);
+    const element = fixture.nativeElement as HTMLElement;
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl(url);
+    await fixture.whenStable();
+    const pageBefore = element.querySelector(page);
+    const titleBefore = element.querySelector('main h2')?.textContent;
+
+    element.querySelector<HTMLAnchorElement>('app-language-switch a')?.click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe(otherUrl);
+    expect(pageBefore).not.toBeNull();
+    expect(element.querySelector(page)).toBe(pageBefore);
+    expect(element.querySelector('main h2')?.textContent).not.toBe(titleBefore);
+  });
+
+  it('builds a new page for another legal text', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter(routes, withComponentInputBinding()),
+        { provide: RouteReuseStrategy, useClass: KeepPageOnLanguageChange },
+        { provide: ContentRepository, useClass: FileContentRepository },
+      ],
+    });
+    const fixture = TestBed.createComponent(App);
+    const element = fixture.nativeElement as HTMLElement;
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/impressum');
+    await fixture.whenStable();
+    const pageBefore = element.querySelector('app-legal-page');
+
+    await router.navigateByUrl('/datenschutz');
+    await fixture.whenStable();
+
+    expect(element.querySelector('app-legal-page')).not.toBe(pageBefore);
+    expect(element.querySelector('main h2')?.textContent).toBe('Datenschutz');
   });
 
   it('glitches when the language changes, but not when the page opens', async () => {

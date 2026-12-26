@@ -21,5 +21,7 @@ export class LanguageSwitch {
   readonly label = input.required<string>();
 
   protected readonly otherLanguage = computed<Language>(() => (this.language() === 'de' ? 'en' : 'de'));
+  /** Starts with the visible code, so that voice control finds the link by what it shows. */
+  protected readonly name = computed(() => `${this.otherLanguage().toUpperCase()} – ${this.label()}`);
   protected readonly path = computed(() => PAGE_PATHS[this.page() ?? 'home'][this.otherLanguage()]);
 }

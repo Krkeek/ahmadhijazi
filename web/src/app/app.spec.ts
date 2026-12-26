@@ -100,7 +100,7 @@ describe('App', () => {
     await fixture.whenStable();
 
     expect(TestBed.inject(Router).url).toBe('/en');
-    expect(link?.getAttribute('aria-label')).toBe('Deutsch');
+    expect(link?.getAttribute('aria-label')).toBe('DE – Deutsch');
     expect(document.activeElement).toBe(link);
   });
 

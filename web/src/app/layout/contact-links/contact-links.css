@@ -21,4 +21,18 @@ a:hover {
 
 img {
   height: var(--size-logo);
+  opacity: 0.64;
+}
+
+a:hover img {
+  filter: url('#accent-tint');
+  opacity: 1;
+}
+
+svg {
+  position: absolute;
+}
+
+feFlood {
+  flood-color: var(--color-accent);
 }

@@ -1,10 +1,11 @@
 :root {
   --color-background: #0d2226;
   --color-surface: #183a3f;
-  --color-text: #a9bfbe;
+  --color-text: #879998;
   --color-muted: #738b8a;
-  --color-heading: #eef5f3;
-  --color-accent: #ffb38a;
+  --color-heading: #a8b4b3;
+  --color-accent: #ff8a4c;
+  --color-unlit: #000;
 
   --font-family: 'Instrument Sans Variable', Arial, sans-serif;
 
@@ -16,7 +17,7 @@
   --text-tag: 0.8125rem;
 
   --size-icon: 1.25rem;
-  --size-logo: 1.5rem;
+  --size-logo: 1.25rem;
   --size-touch: 2.75rem;
 
   --space-xs: 0.5rem;
@@ -25,4 +26,6 @@
   --space-l: 3rem;
   --space-xl: 4.5rem;
   --space-2xl: 6rem;
+
+  --duration-glitch: 400ms;
 }

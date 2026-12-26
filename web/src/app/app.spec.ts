@@ -60,4 +60,28 @@ describe('App', () => {
     expect(link?.textContent.trim()).toBe('Deutsch');
     expect(document.activeElement).toBe(link);
   });
+
+  it('glitches when the language changes, but not when the page opens', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter(routes),
+        { provide: ContentRepository, useClass: FileContentRepository },
+      ],
+    });
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    const fixture = TestBed.createComponent(App);
+    const element = fixture.nativeElement as HTMLElement;
+    await fixture.whenStable();
+    expect(element.classList).not.toContain('glitching');
+
+    await router.navigateByUrl('/en');
+    await fixture.whenStable();
+    expect(element.classList).toContain('glitching');
+
+    element.querySelector('main')?.dispatchEvent(new Event('animationend', { bubbles: true }));
+    await fixture.whenStable();
+    expect(element.classList).not.toContain('glitching');
+  });
 });

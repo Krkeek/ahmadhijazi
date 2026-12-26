@@ -9,3 +9,9 @@
   max-width: 20rem;
   margin-top: var(--space-s);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :host-context(.glitching) p {
+    animation: glitch var(--duration-glitch) step-end;
+  }
+}

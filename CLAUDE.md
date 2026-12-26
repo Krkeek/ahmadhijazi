@@ -23,7 +23,7 @@ Angular 22 with standalone components, signals and zoneless change detection. Al
 | Layer         | Job                                                     | May import                    |
 | ------------- | ------------------------------------------------------- | ----------------------------- |
 | `core/models` | Data types in plain TypeScript, no Angular or RxJS      | `core/models`                 |
-| `core`        | Texts and language                                      | `core`                        |
+| `core`        | Texts, language and page metadata                       | `core`                        |
 | `shared`      | Small reusable UI parts that get their data from inputs | `core/models`, `shared`       |
 | `layout`      | The fixed left column and the footer                    | `core`, `shared`, `layout`    |
 | `features/*`  | One folder per page, with its sections inside           | `core`, `shared`, same folder |

@@ -4,6 +4,12 @@ import { DE_LEGAL_NOTICE } from './de.legal-notice';
 import { DE_PRIVACY } from './de.privacy';
 
 export const DE_CONTENT: SiteContent = {
+  descriptions: {
+    home: 'Ahmad Hijazi ist Full Stack Engineer in Chemnitz und entwickelt Webanwendungen mit Angular und ASP.NET Core. Erfahrung, Ausbildung und Projekte im Überblick.',
+    legalNotice: 'Impressum der Website von Ahmad Hijazi: Verantwortlicher und Kontakt.',
+    privacy:
+      'Welche Daten beim Besuch der Website von Ahmad Hijazi verarbeitet werden, wofür, und welche Rechte betroffene Personen haben.',
+  },
   navigation: {
     label: 'Abschnitte',
     otherLanguage: 'English',

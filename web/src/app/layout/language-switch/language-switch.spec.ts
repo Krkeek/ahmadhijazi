@@ -27,7 +27,9 @@ describe('LanguageSwitch', () => {
     await fixture.whenStable();
 
     const link = (fixture.nativeElement as HTMLElement).querySelector('a');
-    expect(link?.textContent.trim()).toBe('Other language');
+    expect(link?.textContent.trim()).toBe(otherLanguage);
+    expect(link?.getAttribute('aria-label')).toBe('Other language');
+    expect(link?.title).toBe('Other language');
     expect(link?.getAttribute('href')).toBe(path);
     expect(link?.lang).toBe(otherLanguage);
     expect(link?.hreflang).toBe(otherLanguage);

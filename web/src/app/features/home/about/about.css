@@ -1,0 +1,15 @@
+section {
+  margin-top: calc(-1 * var(--space-l));
+  padding-top: var(--space-l);
+}
+
+p {
+  margin-top: var(--space-s);
+}
+
+@media (min-width: 56.25rem) {
+  section {
+    margin-top: calc(-1 * var(--space-2xl));
+    padding-top: var(--space-2xl);
+  }
+}

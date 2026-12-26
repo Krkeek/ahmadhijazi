@@ -1,1 +1,3 @@
-<!-- The sections of the right column go here. -->
+@if (content(); as content) {
+  <app-about [about]="content.about" />
+}

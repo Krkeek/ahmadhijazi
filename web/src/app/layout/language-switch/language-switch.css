@@ -1,0 +1,25 @@
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: var(--size-touch);
+  margin-right: calc(-1 * var(--space-xs));
+  padding: 0 var(--space-xs);
+  border-radius: var(--space-xs);
+  font-size: var(--text-small);
+  text-decoration: none;
+}
+
+a:hover {
+  background: var(--color-surface);
+}
+
+svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

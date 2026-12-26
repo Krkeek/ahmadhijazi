@@ -1,4 +1,3 @@
-/* Every colour, text size and distance of the site. Components use these variables, never a value of their own. */
 :root {
   --color-background: #0d2226;
   --color-surface: #183a3f;
@@ -8,13 +7,16 @@
 
   --font-family: 'Instrument Sans Variable', Arial, sans-serif;
 
-  /* In rem, so that the text follows the font size set in the browser. */
   --text-display: 3.125rem;
   --text-heading: 1.25rem;
   --text-lead: 1.0625rem;
   --text-body: 1rem;
   --text-small: 0.875rem;
   --text-tag: 0.8125rem;
+
+  --size-icon: 1.25rem;
+  --size-logo: 1.5rem;
+  --size-touch: 2.75rem;
 
   --space-xs: 0.5rem;
   --space-s: 1rem;

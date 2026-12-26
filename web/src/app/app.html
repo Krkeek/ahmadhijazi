@@ -1,5 +1,12 @@
 <header>
-  <h1>Ahmad Hijazi</h1>
+  @if (content(); as content) {
+    <app-profile-panel [profile]="content.profile" />
+    <app-section-nav [content]="content" />
+    <div class="bottom-row">
+      <app-contact-links [links]="content.profile.links" />
+      <app-language-switch [label]="content.navigation.otherLanguage" />
+    </div>
+  }
 </header>
 <main>
   <router-outlet />

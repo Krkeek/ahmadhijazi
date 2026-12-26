@@ -6,7 +6,16 @@
 }
 
 header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
   padding-top: var(--space-xl);
+}
+
+.bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 main {
@@ -23,13 +32,24 @@ main {
   }
 
   header {
-    position: sticky;
-    top: 0;
     /* A little less than the right column, so that the large name lines up with the smaller heading next to it. */
-    padding: calc(var(--space-2xl) - var(--space-xs)) 0;
+    padding: calc(var(--space-2xl) - var(--space-xs)) 0 var(--space-m);
   }
 
   main {
     padding-top: var(--space-2xl);
+  }
+}
+
+@media (min-width: 56.25rem) and (min-height: 40rem) {
+  header {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    padding-bottom: var(--space-l);
+  }
+
+  .bottom-row {
+    margin-top: auto;
   }
 }

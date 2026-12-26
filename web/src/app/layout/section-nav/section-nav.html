@@ -1,0 +1,9 @@
+<nav [attr.aria-label]="content().navigation.label">
+  <ul>
+    @for (section of sections; track section) {
+      <li>
+        <a [routerLink]="homePath()" [fragment]="section">{{ content()[section].title }}</a>
+      </li>
+    }
+  </ul>
+</nav>

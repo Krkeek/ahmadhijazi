@@ -1,0 +1,24 @@
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0 calc((var(--size-logo) - var(--size-touch)) / 2);
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border-radius: var(--space-xs);
+}
+
+a:hover {
+  background: var(--color-surface);
+}
+
+img {
+  height: var(--size-logo);
+}

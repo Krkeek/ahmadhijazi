@@ -1,0 +1,26 @@
+:host {
+  display: none;
+}
+
+@media (min-width: 56.25rem) {
+  :host {
+    display: block;
+  }
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: inline-block;
+  padding: var(--space-xs) 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-accent);
+}

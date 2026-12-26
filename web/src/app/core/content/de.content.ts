@@ -1,14 +1,18 @@
 import { SiteContent } from '@core/models/site-content';
 
 export const DE_CONTENT: SiteContent = {
+  navigation: {
+    label: 'Abschnitte',
+    otherLanguage: 'English',
+  },
   profile: {
     name: 'Ahmad Hijazi',
     role: 'Full Stack Engineer',
     location: 'Chemnitz',
     summary: 'Ich entwickle Webanwendungen mit Angular und ASP.NET Core.',
     links: [
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadhijazii/' },
-      { label: 'GitHub', url: 'https://github.com/Krkeek' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ahmadhijazii/', logo: '/logos/linkedin.png' },
+      { label: 'GitHub', url: 'https://github.com/Krkeek', logo: '/logos/github.svg' },
     ],
   },
   about: {

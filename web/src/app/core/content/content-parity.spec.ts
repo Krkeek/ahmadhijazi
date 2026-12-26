@@ -1,10 +1,16 @@
+import { LegalText } from '@core/models/legal-text';
 import { SiteContent } from '@core/models/site-content';
 
 import { DE_CONTENT } from './de.content';
 import { EN_CONTENT } from './en.content';
 
+function legalParts({ sections }: LegalText) {
+  return sections.map(({ paragraphs, links }) => ({ paragraphs: paragraphs.length, links: links.length }));
+}
+
 /** What must be the same in every language. The types cannot see a list entry that exists in only one of them. */
-function languageNeutralParts({ profile, about, experience, education, spokenLanguages, projects }: SiteContent) {
+function languageNeutralParts(content: SiteContent) {
+  const { profile, about, experience, education, spokenLanguages, projects, legalNotice, privacy } = content;
   return {
     profileUrls: profile.links.map((link) => link.url),
     paragraphs: about.paragraphs.length,
@@ -16,6 +22,8 @@ function languageNeutralParts({ profile, about, experience, education, spokenLan
       technologies,
       urls: links.map((link) => link.url),
     })),
+    legalNotice: legalParts(legalNotice),
+    privacy: legalParts(privacy),
   };
 }
 

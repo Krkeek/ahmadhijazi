@@ -1,0 +1,11 @@
+<nav [attr.aria-label]="content().navigation.legal">
+  <ul>
+    @for (page of pages; track page) {
+      <li>
+        <a [routerLink]="paths[page][language()]" routerLinkActive ariaCurrentWhenActive="page">{{
+          content()[page].title
+        }}</a>
+      </li>
+    }
+  </ul>
+</nav>

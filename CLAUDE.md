@@ -25,7 +25,7 @@ Angular 22 with standalone components, signals and zoneless change detection. Al
 | `core/models` | Data types in plain TypeScript, no Angular or RxJS      | `core/models`                 |
 | `core`        | Texts and language                                      | `core`                        |
 | `shared`      | Small reusable UI parts that get their data from inputs | `core/models`, `shared`       |
-| `layout`      | The fixed left column                                   | `core`, `shared`, `layout`    |
+| `layout`      | The fixed left column and the footer                    | `core`, `shared`, `layout`    |
 | `features/*`  | One folder per page, with its sections inside           | `core`, `shared`, same folder |
 
 - ESLint (`eslint-plugin-boundaries`) fails on an import that crosses a layer. Only `app.ts`, `app.config.ts` and

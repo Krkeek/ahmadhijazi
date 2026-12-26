@@ -11,6 +11,11 @@
 <main>
   <router-outlet />
 </main>
+<footer>
+  @if (content(); as content) {
+    <app-legal-links [content]="content" />
+  }
+</footer>
 <app-pointer-light />
 <svg class="glitch-filters" width="0" height="0" aria-hidden="true">
   <filter id="glitch-tear" x="-20%" width="140%" color-interpolation-filters="sRGB">

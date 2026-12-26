@@ -1,5 +1,6 @@
 import { Degree } from './degree';
 import { Job } from './job';
+import { LegalText } from './legal-text';
 import { ProfileLink } from './profile-link';
 import { Project } from './project';
 import { SpokenLanguage } from './spoken-language';
@@ -9,6 +10,8 @@ export interface SiteContent {
   readonly navigation: {
     readonly label: string;
     readonly otherLanguage: string;
+    readonly home: string;
+    readonly legal: string;
   };
   readonly profile: {
     readonly name: string;
@@ -37,4 +40,6 @@ export interface SiteContent {
     readonly title: string;
     readonly items: readonly Project[];
   };
+  readonly legalNotice: LegalText;
+  readonly privacy: LegalText;
 }

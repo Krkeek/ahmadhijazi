@@ -1,0 +1,18 @@
+article {
+  margin-top: var(--space-m);
+}
+
+section {
+  margin-top: var(--space-l);
+}
+
+p {
+  margin-top: var(--space-xs);
+  white-space: pre-line;
+}
+
+ul {
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+}

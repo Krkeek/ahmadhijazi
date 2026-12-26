@@ -5,13 +5,14 @@ import { CurrentContent } from '@core/content/current-content';
 import { SiteContent } from '@core/models/site-content';
 import { ContactLinks } from '@layout/contact-links/contact-links';
 import { LanguageSwitch } from '@layout/language-switch/language-switch';
+import { LegalLinks } from '@layout/legal-links/legal-links';
 import { PointerLight } from '@layout/pointer-light/pointer-light';
 import { ProfilePanel } from '@layout/profile-panel/profile-panel';
 import { SectionNav } from '@layout/section-nav/section-nav';
 
 @Component({
   selector: 'app-root',
-  imports: [ContactLinks, LanguageSwitch, PointerLight, ProfilePanel, RouterOutlet, SectionNav],
+  imports: [ContactLinks, LanguageSwitch, LegalLinks, PointerLight, ProfilePanel, RouterOutlet, SectionNav],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -62,6 +62,24 @@ describe('App', () => {
     expect(element.querySelector('app-language-switch a')?.getAttribute('href')).toBe(otherUrl);
   });
 
+  it.each(['/unknown', '/en/unknown', '/404'])('shows the page for unknown addresses at %s', async (url) => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter(routes, withComponentInputBinding()),
+        { provide: ContentRepository, useClass: FileContentRepository },
+      ],
+    });
+    const fixture = TestBed.createComponent(App);
+
+    await TestBed.inject(Router).navigateByUrl(url);
+    await fixture.whenStable();
+
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('main app-not-found')).not.toBeNull();
+    expect(element.querySelector('header [aria-current]')).toBeNull();
+  });
+
   it('keeps the focus on the language link after it was used', async () => {
     TestBed.configureTestingModule({
       providers: [

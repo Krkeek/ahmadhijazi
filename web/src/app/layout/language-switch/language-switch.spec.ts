@@ -13,6 +13,7 @@ describe('LanguageSwitch', () => {
     ['home', 'en', 'de', '/'],
     ['privacy', 'de', 'en', '/en/privacy'],
     ['legalNotice', 'en', 'de', '/impressum'],
+    [undefined, 'de', 'en', '/en'],
   ] as const)('leads from the page "%s" in "%s" to "%s"', async (page, language, otherLanguage, path) => {
     TestBed.configureTestingModule({
       providers: [

@@ -51,6 +51,7 @@ describe('SectionNav', () => {
       ['/#education', [DE_CONTENT.education.title]],
       ['/#unknown', [DE_CONTENT.about.title]],
       ['/impressum', []],
+      ['/unknown', []],
     ] as const) {
       await TestBed.inject(Router).navigateByUrl(url);
       await fixture.whenStable();

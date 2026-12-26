@@ -40,6 +40,10 @@ export interface SiteContent {
     readonly title: string;
     readonly items: readonly Project[];
   };
+  readonly notFound: {
+    readonly title: string;
+    readonly text: string;
+  };
   readonly legalNotice: LegalText;
   readonly privacy: LegalText;
 }

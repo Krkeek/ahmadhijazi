@@ -9,5 +9,5 @@ import { pageFromUrl } from './page-from-url';
 export class CurrentPage {
   private readonly url = inject(CurrentUrl).url;
 
-  readonly page = computed<PageName>(() => pageFromUrl(this.url()));
+  readonly page = computed<PageName | undefined>(() => pageFromUrl(this.url()));
 }

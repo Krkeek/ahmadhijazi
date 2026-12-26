@@ -153,6 +153,10 @@ export const EN_CONTENT: SiteContent = {
       },
     ],
   },
+  notFound: {
+    title: 'Page not found',
+    text: 'There is no page at this address.',
+  },
   legalNotice: EN_LEGAL_NOTICE,
   privacy: EN_PRIVACY,
 };

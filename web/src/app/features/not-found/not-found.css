@@ -1,0 +1,7 @@
+section + section {
+  margin-top: var(--space-l);
+}
+
+p {
+  margin: var(--space-xs) 0;
+}

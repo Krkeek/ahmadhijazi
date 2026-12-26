@@ -6,7 +6,7 @@ import { CurrentPage } from '@core/language/current-page';
 import { PAGE_PATHS } from '@core/language/page-paths';
 import { Language } from '@core/models/language';
 
-/** Link to the same page in the other language. */
+/** Link to the same page in the other language, or to the home page from an unknown address. */
 @Component({
   selector: 'app-language-switch',
   imports: [RouterLink],
@@ -21,5 +21,5 @@ export class LanguageSwitch {
   readonly label = input.required<string>();
 
   protected readonly otherLanguage = computed<Language>(() => (this.language() === 'de' ? 'en' : 'de'));
-  protected readonly path = computed(() => PAGE_PATHS[this.page()][this.otherLanguage()]);
+  protected readonly path = computed(() => PAGE_PATHS[this.page() ?? 'home'][this.otherLanguage()]);
 }

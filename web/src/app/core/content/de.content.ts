@@ -35,47 +35,67 @@ export const DE_CONTENT: SiteContent = {
     title: 'Erfahrung',
     jobs: [
       {
-        title: 'Full Stack Engineer',
-        company: 'domeba',
+        company: 'domeba GmbH',
+        website: 'https://www.domeba.com/',
+        logo: '/logos/domeba.svg',
         location: 'Chemnitz',
-        period: 'Jan. 2026 – heute',
-        description:
-          'Arbeit an iManSys, einer Lösung für Compliance-Management, in einem agilen Team: Ich entwickle neue Funktionen, behebe Fehler und führe Code-Reviews durch.',
-        technologies: [
-          'C#',
-          'ASP.NET Core',
-          'Entity Framework Core',
-          'Angular',
-          'TypeScript',
-          'SQL Server',
-          'Azure DevOps',
+        positions: [
+          {
+            title: 'Full Stack Engineer',
+            period: 'Jan. 2026 – heute',
+            employmentType: 'Vollzeit',
+            description:
+              'Arbeit an iManSys, einer Lösung für Compliance-Management, in einem agilen Team: Ich entwickle neue Funktionen, behebe Fehler und führe Code-Reviews durch.',
+            technologies: [
+              'C#',
+              'ASP.NET Core',
+              'Entity Framework Core',
+              'Angular',
+              'TypeScript',
+              'SQL Server',
+              'Azure DevOps',
+            ],
+          },
+          {
+            title: 'Full Stack Developer',
+            period: 'Nov. 2024 – Dez. 2025',
+            employmentType: 'Werkstudent',
+            description: '',
+            technologies: [],
+          },
         ],
       },
       {
-        title: 'Full Stack Developer (Werkstudent)',
-        company: 'domeba',
-        location: 'Chemnitz',
-        period: 'Nov. 2024 – Dez. 2025',
-        description: 'Werkstudententätigkeit neben dem Masterstudium.',
-        technologies: [],
-      },
-      {
-        title: 'Full Stack Engineer (Praktikum)',
         company: 'Technische Universität Chemnitz',
+        website: 'https://www.tu-chemnitz.de/',
+        logo: '/logos/tu-chemnitz.svg',
         location: 'Chemnitz',
-        period: 'März 2024 – Nov. 2024',
-        description:
-          'Konzeption, Gestaltung und Entwicklung von WAMflow, einem webbasierten Editor für WAM-Diagramme, mit denen sich die Architektur von Websystemen entwerfen und vermitteln lässt.',
-        technologies: ['React', 'Next.js', 'JointJS', 'MongoDB'],
+        positions: [
+          {
+            title: 'Full Stack Engineer',
+            period: 'März 2024 – Nov. 2024',
+            employmentType: 'Werkstudent',
+            description:
+              'Konzeption, Gestaltung und Entwicklung von WAMflow, einem webbasierten Editor für WAM-Diagramme, mit denen sich die Architektur von Websystemen entwerfen und vermitteln lässt.',
+            technologies: ['React', 'Next.js', 'JointJS', 'MongoDB'],
+          },
+        ],
       },
       {
-        title: 'Full Stack Engineer (Werkstudent)',
         company: 'AI-SSISTANT',
-        location: 'Bayern (remote)',
-        period: 'Sept. 2023 – Feb. 2024',
-        description:
-          'Mitarbeit an der Website von AI-SSISTANT: Oberflächen mit React umgesetzt, an ein LoopBack-4-Backend angebunden und in Code-Reviews mitgewirkt.',
-        technologies: ['React', 'JavaScript', 'LoopBack 4', 'MongoDB', 'GSAP', 'Figma', 'Docker'],
+        website: null,
+        logo: null,
+        location: 'Bayern',
+        positions: [
+          {
+            title: 'Full Stack Engineer',
+            period: 'Sept. 2023 – Feb. 2024',
+            employmentType: 'Werkstudent',
+            description:
+              'Mitarbeit an der Website von AI-SSISTANT: Oberflächen mit React umgesetzt, an ein LoopBack-4-Backend angebunden und in Code-Reviews mitgewirkt.',
+            technologies: ['React', 'JavaScript', 'LoopBack 4', 'MongoDB', 'GSAP', 'Figma', 'Docker'],
+          },
+        ],
       },
     ],
   },
@@ -85,6 +105,9 @@ export const DE_CONTENT: SiteContent = {
       {
         title: 'Master of Science, Automotive Software Engineering',
         school: 'Technische Universität Chemnitz',
+        website: 'https://www.tu-chemnitz.de/',
+        logo: '/logos/tu-chemnitz.svg',
+        location: 'Chemnitz',
         period: 'Okt. 2021 – Dez. 2025',
         description:
           'Schwerpunkte: Entwicklung von Hardware- und Softwaresystemen, Multicore-Programmierung, Optimierung im Compilerbau, Bildverarbeitung und Mobilfunknetze.',
@@ -92,6 +115,9 @@ export const DE_CONTENT: SiteContent = {
       {
         title: 'Bachelor of Science, Computer and Communication Engineering',
         school: 'Lebanese International University',
+        website: 'https://liu.edu.lb/',
+        logo: '/logos/liu.png',
+        location: 'Libanon',
         period: 'Okt. 2018 – Juni 2021',
         description:
           'Schwerpunkte: Web- und Android-Entwicklung, objektorientierte Programmierung mit Java, Rechnernetze, Rechnerarchitektur und Mikrocontroller.',

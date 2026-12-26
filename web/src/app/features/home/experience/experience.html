@@ -1,0 +1,26 @@
+<section id="experience" aria-labelledby="experience-title">
+  <h2 id="experience-title">{{ experience().title }}</h2>
+  <ul>
+    @for (job of experience().jobs; track $index) {
+      <li>
+        @if (job.positions.length > 1) {
+          <app-position-group [job]="job" />
+        } @else {
+          @for (position of job.positions; track $index) {
+            <app-entry
+              [period]="position.period"
+              [employmentType]="position.employmentType"
+              [location]="job.location"
+              [title]="position.title"
+              [organization]="job.company"
+              [website]="job.website"
+              [logo]="job.logo"
+              [description]="position.description"
+              [technologies]="position.technologies"
+            />
+          }
+        }
+      </li>
+    }
+  </ul>
+</section>

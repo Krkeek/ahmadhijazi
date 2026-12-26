@@ -14,8 +14,12 @@ function languageNeutralParts(content: SiteContent) {
   return {
     profileUrls: profile.links.map((link) => link.url),
     paragraphs: about.paragraphs.length,
-    technologiesPerJob: experience.jobs.map((job) => job.technologies),
-    degrees: education.degrees.length,
+    jobs: experience.jobs.map(({ website, logo, positions }) => ({
+      website,
+      logo,
+      technologiesPerPosition: positions.map(({ technologies }) => technologies),
+    })),
+    degrees: education.degrees.map(({ website, logo }) => ({ website, logo })),
     spokenLanguages: spokenLanguages.items.length,
     projects: projects.items.map(({ name, technologies, links }) => ({
       name,

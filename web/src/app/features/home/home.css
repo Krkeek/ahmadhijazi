@@ -1,1 +1,1 @@
-/* Distances between the sections go here. */
+/* The distance between the sections is --space-section, set inside each section so that links to it land below the edge. */

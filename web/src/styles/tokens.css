@@ -24,6 +24,7 @@
   --size-icon: 1.25rem;
   --size-logo: 1.25rem;
   --size-touch: 2.75rem;
+  --size-period: 10rem;
 
   --space-xs: 0.5rem;
   --space-s: 1rem;
@@ -31,6 +32,15 @@
   --space-l: 3rem;
   --space-xl: 4.5rem;
   --space-2xl: 6rem;
+  --space-section: var(--space-l);
+
+  --opacity-faded: 0.6;
 
   --duration-glitch: 400ms;
+}
+
+@media (min-width: 56.25rem) {
+  :root {
+    --space-section: var(--space-2xl);
+  }
 }

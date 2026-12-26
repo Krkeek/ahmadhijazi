@@ -1,0 +1,13 @@
+@if (logo(); as logo) {
+  <span class="logo" [style.--logo]="'url(' + logo + ')'"></span>
+}
+<p>
+  @if (website(); as website) {
+    <a [href]="website" target="_blank" rel="noopener">{{ name() }}</a>
+  } @else {
+    {{ name() }}
+  }
+</p>
+@if (location(); as location) {
+  <p class="location">{{ location }}</p>
+}

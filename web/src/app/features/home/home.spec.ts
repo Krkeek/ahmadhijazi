@@ -11,7 +11,7 @@ describe('Home', () => {
   it.each([
     ['German', DE_CONTENT],
     ['English', EN_CONTENT],
-  ])('starts with the introduction in %s', async (_, content) => {
+  ])('shows the sections in order in %s', async (_, content) => {
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
@@ -21,8 +21,7 @@ describe('Home', () => {
     const fixture = TestBed.createComponent(Home);
     await fixture.whenStable();
 
-    const firstSection = (fixture.nativeElement as HTMLElement).querySelector('section');
-    expect(firstSection?.querySelector('h2')?.textContent).toBe(content.about.title);
-    expect(firstSection?.querySelectorAll('p')).toHaveLength(content.about.paragraphs.length);
+    const titles = [...(fixture.nativeElement as HTMLElement).querySelectorAll('h2')].map((title) => title.textContent);
+    expect(titles).toEqual([content.about.title, content.experience.title, content.education.title]);
   });
 });

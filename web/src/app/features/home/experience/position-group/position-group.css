@@ -1,0 +1,71 @@
+:host {
+  --indent: calc(var(--size-logo) + var(--space-xs));
+  --dot-size: 0.5rem;
+  --dot-middle: calc(var(--space-m) + var(--text-lead) * 0.725);
+  --line-gap: 0.75rem;
+
+  display: block;
+  container-type: inline-size;
+  padding-top: var(--space-m);
+}
+
+ol {
+  --opacity-faded: 1;
+
+  margin: calc(-1 * var(--space-xs)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  --dot-center: calc(var(--size-logo) / 2);
+
+  position: relative;
+  padding-left: var(--indent);
+}
+
+li::before,
+li:not(:last-child)::after {
+  position: absolute;
+  left: var(--dot-center);
+  content: '';
+  translate: -50%;
+}
+
+li::before {
+  top: calc(var(--dot-middle) - var(--dot-size) / 2);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--color-muted);
+}
+
+li:not(:last-child)::after {
+  top: calc(var(--dot-middle) + var(--line-gap));
+  bottom: calc(var(--line-gap) - var(--dot-middle));
+  width: 2px;
+  background: var(--color-surface);
+}
+
+@container (min-width: 32rem) {
+  app-organization {
+    margin-left: calc(var(--size-period) + var(--space-m));
+  }
+
+  li {
+    --dot-center: calc(var(--size-period) + var(--space-m) + var(--size-logo) / 2);
+    --entry-column-gap: calc(var(--space-m) + var(--indent));
+
+    padding-left: 0;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :host {
+    transition: opacity 150ms;
+  }
+
+  :host-context(ul:hover):not(:hover) {
+    opacity: var(--opacity-faded);
+  }
+}

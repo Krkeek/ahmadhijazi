@@ -1,0 +1,14 @@
+<app-organization [name]="job().company" [website]="job().website" [logo]="job().logo" [location]="job().location" />
+<ol>
+  @for (position of job().positions; track $index) {
+    <li>
+      <app-entry
+        [period]="position.period"
+        [employmentType]="position.employmentType"
+        [title]="position.title"
+        [description]="position.description"
+        [technologies]="position.technologies"
+      />
+    </li>
+  }
+</ol>

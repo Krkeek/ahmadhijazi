@@ -35,9 +35,9 @@ describe('SectionNav', () => {
     expect(element.querySelector('nav')?.getAttribute('aria-label')).toBe(content.navigation.label);
   });
 
-  it('marks the section in the address as current, and the first one without it', async () => {
+  it('marks the section in the address as current, the first one without it, and none on other pages', async () => {
     TestBed.configureTestingModule({
-      providers: [provideZonelessChangeDetection(), provideRouter([{ path: '', children: [] }])],
+      providers: [provideZonelessChangeDetection(), provideRouter([{ path: '**', children: [] }])],
     });
     const fixture = TestBed.createComponent(SectionNav);
     fixture.componentRef.setInput('content', DE_CONTENT);
@@ -46,14 +46,15 @@ describe('SectionNav', () => {
         (link) => link.textContent,
       );
 
-    for (const [url, title] of [
-      ['/', DE_CONTENT.about.title],
-      ['/#education', DE_CONTENT.education.title],
-      ['/#unknown', DE_CONTENT.about.title],
+    for (const [url, titles] of [
+      ['/', [DE_CONTENT.about.title]],
+      ['/#education', [DE_CONTENT.education.title]],
+      ['/#unknown', [DE_CONTENT.about.title]],
+      ['/impressum', []],
     ] as const) {
       await TestBed.inject(Router).navigateByUrl(url);
       await fixture.whenStable();
-      expect(currentLinks()).toEqual([title]);
+      expect(currentLinks()).toEqual(titles);
     }
   });
 });

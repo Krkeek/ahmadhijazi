@@ -1,9 +1,14 @@
 import { SiteContent } from '@core/models/site-content';
 
+import { DE_LEGAL_NOTICE } from './de.legal-notice';
+import { DE_PRIVACY } from './de.privacy';
+
 export const DE_CONTENT: SiteContent = {
   navigation: {
     label: 'Abschnitte',
     otherLanguage: 'English',
+    home: 'Zur Startseite',
+    legal: 'Rechtliches',
   },
   profile: {
     name: 'Ahmad Hijazi',
@@ -122,4 +127,6 @@ export const DE_CONTENT: SiteContent = {
       },
     ],
   },
+  legalNotice: DE_LEGAL_NOTICE,
+  privacy: DE_PRIVACY,
 };

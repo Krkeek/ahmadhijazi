@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 
 import { CurrentLanguage } from '@core/language/current-language';
-import { HOME_PATH } from '@core/language/home-path';
+import { CurrentPage } from '@core/language/current-page';
+import { PAGE_PATHS } from '@core/language/page-paths';
 import { Language } from '@core/models/language';
 
-/** Link to the page in the other language. */
+/** Link to the same page in the other language. */
 @Component({
   selector: 'app-language-switch',
   imports: [RouterLink],
@@ -15,9 +16,10 @@ import { Language } from '@core/models/language';
 })
 export class LanguageSwitch {
   private readonly language = inject(CurrentLanguage).language;
+  private readonly page = inject(CurrentPage).page;
 
   readonly label = input.required<string>();
 
   protected readonly otherLanguage = computed<Language>(() => (this.language() === 'de' ? 'en' : 'de'));
-  protected readonly path = computed(() => HOME_PATH[this.otherLanguage()]);
+  protected readonly path = computed(() => PAGE_PATHS[this.page()][this.otherLanguage()]);
 }

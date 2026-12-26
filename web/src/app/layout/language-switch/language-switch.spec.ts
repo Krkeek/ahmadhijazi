@@ -3,19 +3,23 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { CurrentLanguage } from '@core/language/current-language';
+import { CurrentPage } from '@core/language/current-page';
 
 import { LanguageSwitch } from './language-switch';
 
 describe('LanguageSwitch', () => {
   it.each([
-    ['de', 'en', '/en'],
-    ['en', 'de', '/'],
-  ] as const)('leads from "%s" to "%s"', async (language, otherLanguage, path) => {
+    ['home', 'de', 'en', '/en'],
+    ['home', 'en', 'de', '/'],
+    ['privacy', 'de', 'en', '/en/privacy'],
+    ['legalNotice', 'en', 'de', '/impressum'],
+  ] as const)('leads from the page "%s" in "%s" to "%s"', async (page, language, otherLanguage, path) => {
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
         provideRouter([]),
         { provide: CurrentLanguage, useValue: { language: signal(language) } },
+        { provide: CurrentPage, useValue: { page: signal(page) } },
       ],
     });
     const fixture = TestBed.createComponent(LanguageSwitch);

@@ -1,5 +1,7 @@
 :host {
   display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
   max-width: 78rem;
   margin: 0 auto;
   padding: 0 var(--space-m);
@@ -24,6 +26,10 @@ main {
   padding: var(--space-l) 0;
 }
 
+footer {
+  padding-bottom: var(--space-m);
+}
+
 .glitch-filters {
   position: absolute;
 }
@@ -35,14 +41,20 @@ feFlood {
 
 @media (min-width: 56.25rem) {
   :host {
+    grid-template-rows: 1fr auto;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
     column-gap: var(--space-xl);
     align-items: start;
   }
 
   header {
-    /* A little less than the right column, so that the large name lines up with the smaller heading next to it. */
+    grid-row: 1 / span 2;
     padding: calc(var(--space-2xl) - var(--space-xs)) 0 var(--space-m);
+  }
+
+  main,
+  footer {
+    grid-column: 2;
   }
 
   main {
@@ -58,13 +70,17 @@ feFlood {
     padding-bottom: var(--space-l);
   }
 
+  footer {
+    padding-bottom: var(--space-l);
+  }
+
   .bottom-row {
     margin-top: auto;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :host(.glitching) :is(app-section-nav, app-language-switch, main) {
+  :host(.glitching) :is(app-section-nav, app-language-switch, main, footer) {
     animation: glitch var(--duration-glitch) step-end;
   }
 }

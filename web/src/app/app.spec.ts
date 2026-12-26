@@ -1,6 +1,6 @@
 import { DOCUMENT, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 
 import { ContentRepository } from '@core/content/content-repository';
 import { FileContentRepository } from '@core/content/file-content-repository';
@@ -19,7 +19,7 @@ describe('App', () => {
       TestBed.configureTestingModule({
         providers: [
           provideZonelessChangeDetection(),
-          provideRouter(routes),
+          provideRouter(routes, withComponentInputBinding()),
           provideDocumentLanguage(),
           { provide: ContentRepository, useClass: FileContentRepository },
         ],
@@ -37,11 +37,35 @@ describe('App', () => {
     },
   );
 
+  it.each([
+    ['/impressum', 'Impressum', '/en/legal-notice'],
+    ['/en/legal-notice', 'Legal notice', '/impressum'],
+    ['/datenschutz', 'Datenschutz', '/en/privacy'],
+    ['/en/privacy', 'Privacy', '/datenschutz'],
+  ])('shows the legal page at %s and links to it in the other language', async (url, title, otherUrl) => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter(routes, withComponentInputBinding()),
+        { provide: ContentRepository, useClass: FileContentRepository },
+      ],
+    });
+    const fixture = TestBed.createComponent(App);
+
+    await TestBed.inject(Router).navigateByUrl(url);
+    await fixture.whenStable();
+
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('main h2')?.textContent).toBe(title);
+    expect(element.querySelector('footer [aria-current="page"]')?.textContent).toBe(title);
+    expect(element.querySelector('app-language-switch a')?.getAttribute('href')).toBe(otherUrl);
+  });
+
   it('keeps the focus on the language link after it was used', async () => {
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
-        provideRouter(routes),
+        provideRouter(routes, withComponentInputBinding()),
         { provide: ContentRepository, useClass: FileContentRepository },
       ],
     });
@@ -65,7 +89,7 @@ describe('App', () => {
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
-        provideRouter(routes),
+        provideRouter(routes, withComponentInputBinding()),
         { provide: ContentRepository, useClass: FileContentRepository },
       ],
     });

@@ -1,0 +1,24 @@
+@if (content(); as content) {
+  @let text = content[page()];
+  <a [routerLink]="homePath()">{{ content.navigation.home }}</a>
+  <article>
+    <h2>{{ text.title }}</h2>
+    @for (section of text.sections; track $index) {
+      <section>
+        <h3>{{ section.title }}</h3>
+        @for (paragraph of section.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+        @if (section.links.length > 0) {
+          <ul>
+            @for (link of section.links; track link.url) {
+              <li>
+                <a [href]="link.url">{{ link.label }}</a>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+  </article>
+}

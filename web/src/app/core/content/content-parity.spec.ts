@@ -21,9 +21,10 @@ function languageNeutralParts(content: SiteContent) {
     })),
     degrees: education.degrees.map(({ website, logo }) => ({ website, logo })),
     spokenLanguages: spokenLanguages.items.length,
-    projects: projects.items.map(({ name, technologies, links }) => ({
+    projects: projects.items.map(({ name, technologies, projectLink, links }) => ({
       name,
       technologies,
+      projectUrl: projectLink?.url,
       urls: links.map((link) => link.url),
     })),
     legalNotice: legalParts(legalNotice),

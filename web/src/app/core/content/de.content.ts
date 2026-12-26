@@ -140,17 +140,24 @@ export const DE_CONTENT: SiteContent = {
         description:
           'Webbasierter Editor, mit dem sich die Architektur von Websystemen als WAM-Diagramm zeichnen lässt.',
         technologies: ['React', 'Next.js', 'JointJS', 'MongoDB'],
-        links: [
-          { label: 'Editor öffnen', url: 'https://wamflow.netlify.app/editor' },
-          { label: 'Artikel bei IEEE', url: 'https://ieeexplore.ieee.org/document/11315202' },
-        ],
+        projectLink: { label: 'Editor öffnen', url: 'https://wamflow.netlify.app/editor' },
+        links: [{ label: 'Artikel bei IEEE', url: 'https://ieeexplore.ieee.org/document/11315202' }],
       },
       {
         name: 'Auto-Damm',
         description:
           'Website für einen Autoteilehandel mit zertifizierter Altautoverwertung in Frankenberg/Sachsen, ein Familienbetrieb in dritter Generation.',
         technologies: ['Angular', 'Cloudflare'],
-        links: [{ label: 'Website öffnen', url: 'https://www.auto-damm.de/' }],
+        projectLink: { label: 'Website öffnen', url: 'https://www.auto-damm.de/' },
+        links: [],
+      },
+      {
+        name: 'HabitLine',
+        description:
+          'iPhone-App, mit der sich Gewohnheiten täglich festhalten und als Serien und Diagramme auswerten lassen.',
+        technologies: ['Swift', 'SwiftUI', 'SwiftData', 'Swift Charts'],
+        projectLink: null,
+        links: [],
       },
     ],
   },

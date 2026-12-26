@@ -57,4 +57,36 @@ describe('SectionNav', () => {
       expect(currentLinks()).toEqual(titles);
     }
   });
+
+  it('follows the scrolling', async () => {
+    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideRouter([])] });
+    const tops = { about: 0, experience: 500, education: 1500 };
+    const sections = Object.entries(tops).map(([id, top]) => {
+      const section = document.createElement('section');
+      section.id = id;
+      section.getBoundingClientRect = () => new DOMRect(0, top - window.scrollY);
+      document.body.append(section);
+      return section;
+    });
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(3000);
+    const fixture = TestBed.createComponent(SectionNav);
+    fixture.componentRef.setInput('content', DE_CONTENT);
+    const currentLink = () => (fixture.nativeElement as HTMLElement).querySelector('[aria-current]')?.textContent;
+    const scrollTo = async (scrollY: number) => {
+      vi.stubGlobal('scrollY', scrollY);
+      window.dispatchEvent(new Event('scroll'));
+      await fixture.whenStable();
+    };
+
+    await scrollTo(0);
+    expect(currentLink()).toBe(DE_CONTENT.about.title);
+    await scrollTo(600);
+    expect(currentLink()).toBe(DE_CONTENT.experience.title);
+    await scrollTo(1600);
+    expect(currentLink()).toBe(DE_CONTENT.education.title);
+
+    sections.forEach((section) => section.remove());
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
 });
